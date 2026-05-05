@@ -1,19 +1,33 @@
-import { Button } from "@/components/ui/button"
+import Navbar from "@/components/navbar"
+import Hero from "@/components/hero"
+import Experience from "@/components/experience"
+import Skills from "@/components/skills"
+import Projects from "@/components/projects"
+import Education from "@/components/education"
+import Contact from "@/components/contact"
+import Footer from "@/components/footer"
+import WakaServer from "./wakatime.server"
+import WakaDashboard from "@/components/wakatime-dashboard"
 
-export default function Page() {
+export default async function Page() {
+  const wakaData = await WakaServer()
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
+    <div className="min-h-svh">
+      <Navbar />
+      <main className="pt-20">
+        <Hero />
+        <Experience />
+        <Skills />
+        <Projects />
+        {/* WakaTime Dashboard (server data) */}
+        <div className="mx-auto max-w-5xl px-6">
+          <WakaDashboard data={wakaData} />
         </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   )
 }
